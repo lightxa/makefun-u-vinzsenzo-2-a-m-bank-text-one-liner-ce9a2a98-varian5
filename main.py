@@ -1,22 +1,36 @@
-"""2 A.M. Bank Text: one line from the account itself."""
+"""Bank text one-liner entry.
 
-import os
+A 2 a.m. alert that turns a declined, cat-free purchase into
+a small shared disappointment with an imaginary cat.
+"""
 
-ENTRY = (
-    "2:05 AM: $699.99 for a self-cleaning litter box. "
-    "You don't own a cat. "
-    "Balance $11.47, rent due Friday. "
-    "I asked the imaginary cat. We're both disappointed."
+from pathlib import Path
+
+# The alert is assembled from its beats so each fact stays
+# visible: time, amount, purchase, balance, and verdict.
+_BEATS = (
+    "2:05 AM: $699.99 for a self-cleaning litter box.",
+    "You don't own a cat.",
+    "Balance $11.47, rent due Friday.",
+    "I asked the imaginary cat.",
+    "We're both disappointed.",
 )
 
 
+def compose() -> str:
+    """Join the beats into the single bank-text line."""
+    return " ".join(_BEATS)
+
+
+
 def main() -> None:
-    assert 1 <= len(ENTRY) <= 179, len(ENTRY)
-    assert "\n" not in ENTRY
-    assert ENTRY.strip()
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as handle:
-        handle.write(ENTRY)
+    line = compose()
+    assert len(line) < 180, len(line)
+    assert "\n" not in line
+    print(line)
+    output_dir = Path("/output")
+    if output_dir.is_dir():
+        (output_dir / "entry.txt").write_text(line + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
